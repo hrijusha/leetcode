@@ -9,17 +9,17 @@ class Solution {
             if (nums[mid] == target) {
                 return mid;
             }
-            //left side is sorted
+            //left half is sorted
             if (nums[left] <= nums[mid]) {
-                if (target >= nums[left] && target < nums[mid]) {
+                if (nums[left] <= target && nums[mid] >= target) {
                     right = mid - 1;
                 } else {
                     left = mid + 1;
                 }
             }
-            // right side is sorted 
+            //right half is sorted
             else {
-                if (target > nums[mid] && target <= nums[right]) {
+                if (nums[mid] <= target && nums[right] >= target) {
                     left = mid + 1;
                 } else {
                     right = mid - 1;
