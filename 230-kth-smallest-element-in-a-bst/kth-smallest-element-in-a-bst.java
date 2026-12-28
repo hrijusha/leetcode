@@ -14,28 +14,35 @@
  * }
  */
 class Solution {
-    int result = 0;
+
     int count = 0;
+    int result = -1;
 
     public int kthSmallest(TreeNode root, int k) {
-        count = k;
-        findElement(root);
+
+        inorder(root, k);
+
         return result;
     }
 
-    private void findElement(TreeNode node) {
-        if (node == null) {
-            return;
-        } else {
-            findElement(node.left);
+    private void inorder(TreeNode root, int k) {
 
-            count--;
-            if (count == 0) {
-                result = node.val;
-                return;
-            }
-            findElement(node.right);
+        if (root == null || count >= k) {
+            return;
         }
 
+        // Visit left subtree
+        inorder(root.left, k);
+
+        // Visit current node
+        count++;
+
+        if (count == k) {
+            result = root.val;
+            return;
+        }
+
+        // Visit right subtree
+        inorder(root.right, k);
     }
 }
